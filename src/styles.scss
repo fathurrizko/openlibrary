@@ -1,1 +1,67 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+// :root {
+//     --bg: #f6f5f1;
+//     --surface: #ffffff;
+//     --text: #1c2333;
+//     --text-muted: #5b6472;
+//     --text-faint: #8a93a2;
+//     --accent: #9c4a26;
+//     --accent-soft: #f5e6da;
+//     --ring: rgba(156, 74, 38, 0.22);
+//     --border: #e3e1da;
+//     --danger: #b42318;
+//     --radius-lg: 14px;
+//     --radius-sm: 8px;
+//     --shadow-sm: 0 1px 3px rgb(16 24 40 / 0.07);
+//     --shadow-md: 0 3px 14px rgb(16 24 40 / 0.11);
+// }
+
+:root {
+    // --bg: #fffaf0;
+    --bg: #F2F2F2;
+    --surface: #ffffff;
+
+    --text: #3F404A;
+    --text-muted: #58717a;
+    --text-faint: #8ba0a6;
+
+    --accent: #F15942;
+    --accent-soft: #ffe3dc;
+
+    --ring: rgba(242, 107, 94, 0.22);
+
+    --border: #e8e2d5;
+
+    --danger: #d64545;
+
+    --radius-lg: 14px;
+    --radius-sm: 8px;
+
+    --shadow-sm: 0 1px 3px rgb(24 54 66 / 0.07);
+    --shadow-md: 0 3px 14px rgb(24 54 66 / 0.11);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--accent);
+}

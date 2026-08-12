@@ -1,0 +1,47 @@
+<main class="page">
+    <header class="hero">
+        <h1 class="hero-title">Book Reference</h1>
+        <p class="hero-subtitle">
+            The books recources is from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>
+        </p>
+
+        <div class="search-bar">
+            <svg class="search-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input class="search-bar-input" type="search" placeholder="Search book title or author, example: Fathur"
+                aria-label="Search books" autofocus [formControl]="query" />
+        </div>
+    </header>
+
+    <section class="results" aria-live="polite">
+        @if (loading) {
+            <p class="status" role="status">Searching..</p>
+        } @else if (error) {
+            <p class="status status-error">{{ error }}</p>
+        } @else if (searched && results.length === 0 && query.value?.trim()) {
+            <p class="status">{{ query.value }} Books not found</p>
+        } @else {
+        <ul class="book-list">
+            @for (book of results; track book.key) {
+            <li class="book-list-item">
+                <a class="book-card" [routerLink]="['/detail', book.key]">
+                    <div class="book-card-body">
+                        <h2 class="book-card-title">{{ book.title }}</h2>
+                        <p class="book-card-meta">
+                            {{ book.author_name?.join(', ') || 'Unknown author' }}
+                            @if (book.first_publish_year) {
+                                <span class="book-card-year">- {{ book.first_publish_year }}</span>
+                            }
+                        </p>
+                    </div>
+                    <span class="book-card-arrow" aria-hidden="true">></span>
+                </a>
+            </li>
+            }
+        </ul>
+        }
+    </section>
+</main>
